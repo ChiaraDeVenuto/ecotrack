@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Your Carbon Footprint Companion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">&#127793;</span>
+                <span class="logo-text">EcoTrack</span>
+            </a>
+            <div class="nav-links">
+                <a href="#calculator">Calculator</a>
+                <a href="#insights">Insights</a>
+                <a href="#dashboard">Dashboard</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <span class="sun-icon">&#9728;&#65039;</span>
+                <span class="moon-icon">&#127769;</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Track your carbon footprint.<br><span class="highlight">Reduce it with AI.</span></h1>
+            <p class="hero-subtitle">Log your daily activities, get personalized insights, and make a real difference for the planet.</p>
+            <a href="#calculator" class="cta-button">Start tracking</a>
+        </div>
+        <div class="hero-visual">
+            <div class="pulse-circle"></div>
+            <div class="stats-preview">
+                <div class="stat-item">
+                    <span class="stat-number" id="avgFootprint">4.2</span>
+                    <span class="stat-label">tons CO2/year avg</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="calculator" class="section calculator-section">
+        <div class="container">
+            <h2>Calculate your impact</h2>
+            <p class="section-subtitle">Tell us about your daily habits and we'll estimate your carbon footprint</p>
+            
+            <div class="calculator-grid">
+                <div class="calc-card">
+                    <div class="calc-icon">&#128663;</div>
+                    <h3>Transport</h3>
+                    <div class="input-group">
+                        <label for="carKm">Car (km per week)</label>
+                        <input type="number" id="carKm" placeholder="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="publicTransport">Public transport (km per week)</label>
+                        <input type="number" id="publicTransport" placeholder="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="flights">Flights per year</label>
+                        <input type="number" id="flights" placeholder="0" min="0">
+                    </div>
+                </div>
+
+                <div class="calc-card">
+                    <div class="calc-icon">&#127869;</div>
+                    <h3>Food</h3>
+                    <div class="input-group">
+                        <label for="meatMeals">Meat meals per week</label>
+                        <input type="number" id="meatMeals" placeholder="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="dairyProducts">Dairy servings per week</label>
+                        <input type="number" id="dairyProducts" placeholder="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="localFood">Local/seasonal food (%)</label>
+                        <input type="number" id="localFood" placeholder="50" min="0" max="100">
+                    </div>
+                </div>
+
+                <div class="calc-card">
+                    <div class="calc-icon">&#128161;</div>
+                    <h3>Home Energy</h3>
+                    <div class="input-group">
+                        <label for="electricity">Electricity (kWh per month)</label>
+                        <input type="number" id="electricity" placeholder="0" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="heating">Heating type</label>
+                        <select id="heating">
+                            <option value="gas">Gas</option>
+                            <option value="electric">Electric</option>
+                            <option value="none">None/Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="renewableEnergy">Renewable energy (%)</label>
+                        <input type="number" id="renewableEnergy" placeholder="0" min="0" max="100">
+                    </div>
+                </div>
+            </div>
+
+            <button class="calculate-btn" id="calculateBtn">Calculate my footprint</button>
+        </div>
+    </section>
+
+    <section id="results" class="section results-section" style="display: none;">
+        <div class="container">
+            <h2>Your carbon footprint</h2>
+            <div class="results-grid">
+                <div class="result-main">
+                    <div class="footprint-display">
+                        <span class="footprint-number" id="totalFootprint">0</span>
+                        <span class="footprint-unit">tons CO2/year</span>
+                    </div>
+                    <div class="comparison" id="comparison"></div>
+                </div>
+                <div class="result-breakdown">
+                    <canvas id="breakdownChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="insights" class="section insights-section">
+        <div class="container">
+            <h2>AI-powered insights</h2>
+            <p class="section-subtitle">Personalized recommendations to reduce your environmental impact</p>
+            <div class="insights-grid" id="insightsContainer">
+                <div class="insight-card placeholder">
+                    <p>Complete the calculator above to get your personalized insights</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard" class="section dashboard-section">
+        <div class="container">
+            <h2>Your progress</h2>
+            <div class="dashboard-grid">
+                <div class="chart-container">
+                    <h3>Monthly trend</h3>
+                    <canvas id="trendChart"></canvas>
+                </div>
+                <div class="achievements-container">
+                    <h3>Achievements</h3>
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <div class="achievement locked">
+                            <span class="achievement-icon">&#127942;</span>
+                            <span class="achievement-label">First calculation</span>
+                        </div>
+                        <div class="achievement locked">
+                            <span class="achievement-icon">&#127793;</span>
+                            <span class="achievement-label">Below average</span>
+                        </div>
+                        <div class="achievement locked">
+                            <span class="achievement-icon">&#128640;</span>
+                            <span class="achievement-label">30% reduction</span>
+                        </div>
+                        <div class="achievement locked">
+                            <span class="achievement-icon">&#127775;</span>
+                            <span class="achievement-label">Eco champion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Built for HackDevengers 1.0</p>
+            <p class="ai-disclosure">This project was developed with the assistance of generative AI tools (AI-assisted coding, debugging and documentation support). All code was executed, tested and verified locally.</p>
+            <p class="legal-disclosure">Disclosure framework: Regulation (EU) 2024/1689 (EU AI Act), Article 50; Italian Law No. 132 of 23 September 2025, Article 13; EU Code of Practice on Transparency of AI-Generated Content (final version, 10 June 2026). The application does not collect, store or transmit personal data (offline by design, consistent with GDPR principles).</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
